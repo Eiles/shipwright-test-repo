@@ -13,4 +13,12 @@ router.get("/items", (_req, res) => {
   ]});
 });
 
+router.get("/users", (_req, res) => {
+  res.json({ data: [
+    { id: 1, name: "Alice Johnson", email: "alice@example.com" },
+    { id: 2, name: "Bob Smith", email: "bob@example.com" },
+    { id: 3, name: "Charlie Brown", email: "charlie@example.com" },
+  ]});
+});
+
 export default router;
