@@ -1,4 +1,6 @@
 import { Router } from "express";
+import { items, purchases } from "./data";
+import dashboardRouter from "./dashboard";
 
 const router = Router();
 
@@ -7,10 +9,30 @@ router.get("/health", (_req, res) => {
 });
 
 router.get("/items", (_req, res) => {
-  res.json({ data: [
-    { id: 1, name: "Widget", price: 9.99 },
-    { id: 2, name: "Gadget", price: 24.99 },
-  ]});
+  res.json({ data: items });
 });
+
+router.post("/purchases", (req, res) => {
+  const { itemId } = req.body;
+  const item = items.find((i) => i.id === itemId);
+
+  if (!item) {
+    res.status(404).json({ error: "Item not found" });
+    return;
+  }
+
+  const purchase = {
+    id: purchases.length + 1,
+    itemId: item.id,
+    itemName: item.name,
+    price: item.price,
+    purchasedAt: new Date(),
+  };
+
+  purchases.push(purchase);
+  res.status(201).json({ data: purchase });
+});
+
+router.use(dashboardRouter);
 
 export default router;
